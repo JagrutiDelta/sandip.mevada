@@ -973,19 +973,93 @@
       cursor: pointer;
     }
 
-    .modal-img {
+    .flip-scene {
+      perspective: 1200px;
       width: 100%;
-      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      border: 1px solid var(--border);
+    }
+
+    .flip-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .modal-flip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .modal-flip:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
     }
 
     .modal-dl {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 12px;
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: linear-gradient(120deg, var(--teal), var(--cyan));
       color: #032024;
@@ -1087,7 +1161,8 @@
   <!-- Primary CTA & Quick Utilities -->
   <div class="cta-stack">
     <a class="btn-save"
-       href="data:text/vcard;charset=utf-8;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpGTjpTYW5kaXAgTWV2YWRhDQpOOk1ldmFkYTtTYW5kaXA7OzsNCk9SRzpEZWx0YSBJbmZvc29mdCBQdnQuIEx0ZC4NClRJVExFOk1hbmFnaW5nIERpcmVjdG9yDQpURUw7VFlQRT1DRUxMLFBSRUY6KzkxOTcxMjk0NjE0Nw0KRU1BSUw7VFlQRT1XT1JLOnNhbmRpcEBkZWx0YWluZm9zb2Z0LmNvbQ0KVVJMOmh0dHBzOi8vd3d3LmRlbHRhaW5mb3NvZnQuY29tDQpBRFI7VFlQRT1XT1JLOjs7Qi0xMDEwLCBJbmZpbml0eSBUb3dlciwgTnIuIFJhbWFkYSBIb3RlbCwgUHJhaGxhZG5hZ2FyLCBTYXRlbGxpdGU7QWhtZWRhYmFkO0d1amFyYXQ7MzgwMDE1O0luZGlhDQpOT1RFOk1hbmFnaW5nIERpcmVjdG9yIGF0IERlbHRhIEluZm9zb2Z0IFB2dC4gTHRkLiAtIEV4cG9uZW50aWFsIEdyb3d0aCBQYXJ0bmVyDQpFTkQ6VkNBUkQ="
+       id="saveContactBtn"
+       href="data:text/vcard;charset=utf-8;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpGTjpTYW5kaXAgTWV2YWRhDQpOOk1ldmFkYTtTYW5kaXA7OzsNCk9SRzpEZWx0YSBJbmZvc29mdCBQdnQuIEx0ZC4NClRJVExFOk1hbmFnaW5nIERpcmVjdG9yDQpURUw7VFlQRT1DRUxMLFZPSUNFLFBSRUY6KzkxOTcxMjk0NjE0Nw0KVEVMO1RZUEU9V09SSyxWT0lDRTorOTE3OTQwMDg0NjAwDQpFTUFJTDtUWVBFPVdPUkssSU5URVJORVQsUFJFRjpzYW5kaXBAZGVsdGFpbmZvc29mdC5jb20NCkVNQUlMO1RZUEU9V09SSyxJTlRFUk5FVDppbmZvQGRlbHRhaW5mb3NvZnQuY29tDQpVUkw6aHR0cHM6Ly93d3cuZGVsdGFpbmZvc29mdC5jb20NCkFEUjtUWVBFPVdPUks6OztCLTEwMTAsIEluZmluaXR5IFRvd2VyLCBOci4gUmFtYWRhIEhvdGVsLCBQcmFobGFkbmFnYXIsIFNhdGVsbGl0ZTtBaG1lZGFiYWQ7R3VqYXJhdDszODAwMTU7SW5kaWENClgtU09DSUFMUFJPRklMRTtUWVBFPWxpbmtlZGluOmh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9jb21wYW55L2RlbHRhLWluZm9zb2Z0DQpOT1RFOk1hbmFnaW5nIERpcmVjdG9yIGF0IERlbHRhIEluZm9zb2Z0IFB2dC4gTHRkLiAtIEV4cG9uZW50aWFsIEdyb3d0aCBQYXJ0bmVyIHwgSGVhZCBPZmZpY2U6IEItMTAxMCwgSW5maW5pdHkgVG93ZXIsIFByYWhsYWRuYWdhciwgQWhtZWRhYmFkIHwgQnJhbmNoIE9mZmljZXM6IFBhbGFucHVyIChHdWphcmF0KSAmIEphaXB1ciAoUmFqYXN0aGFuKSB8IEFJLUludGVncmF0ZWQgRVJQIChEZWx0YSBpRVJQKSwgQ1JNIChEZWx0YSBpQ1JNKSwgSFJNUyAoRGVsdGEgTXlUaW1lKSwgQWNjb3VudGluZyAoRGVsdGEgaUFjY291bnQpDQpFTkQ6VkNBUkQ="
        download="sandip-mevada.vcf">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -1433,10 +1508,23 @@
       <span id="modalTitle">Sandip Mevada — Digital Visiting Card</span>
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
     </div>
-    <img class="modal-img" src="assets/business-card.png" alt="Sandip Mevada Business Card">
-    <a class="modal-dl" href="assets/business-card.png" download="sandip-mevada-business-card.png">
-      Download Visiting Card
-    </a>
+    <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Tap card to flip between contact card and Delta Infosoft logo">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face front">
+          <img src="assets/business-card.png" alt="Sandip Mevada Business Card — Front">
+        </div>
+        <div class="flip-face back">
+          <img src="assets/delta-logo-banner.png" alt="Delta Infosoft — Exponential Growth Partner Logo">
+        </div>
+      </div>
+    </div>
+    <p class="flip-hint" id="flipHint">Tap card to flip · Front: Contact &amp; QR</p>
+    <div class="modal-actions">
+      <button type="button" class="modal-flip" id="flipBtn">↻ Flip Card</button>
+      <a class="modal-dl" id="cardDownloadLink" href="assets/business-card.png" download="sandip-mevada-business-card.png">
+        Download Card
+      </a>
+    </div>
   </div>
 </div>
 
@@ -1503,11 +1591,86 @@
       }
     });
 
-    // Business card modal
+    // Save Contact (.VCF) — ensures iPhone & Android open Contacts cleanly with all details
+    var saveBtn = document.getElementById('saveContactBtn');
+    saveBtn.addEventListener('click', function (e) {
+      var isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      if (isIOS && isHttp) {
+        e.preventDefault();
+        window.location.href = 'sandip-mevada.vcf';
+        showToast('Opening Contacts card...');
+        return;
+      }
+      if (isHttp && window.Blob && window.URL && URL.createObjectURL) {
+        e.preventDefault();
+        var vcfText = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:Sandip Mevada',
+          'N:Mevada;Sandip;;;',
+          'ORG:Delta Infosoft Pvt. Ltd.',
+          'TITLE:Managing Director',
+          'TEL;TYPE=CELL,VOICE,PREF:+919712946147',
+          'TEL;TYPE=WORK,VOICE:+917940084600',
+          'EMAIL;TYPE=WORK,INTERNET,PREF:sandip@deltainfosoft.com',
+          'EMAIL;TYPE=WORK,INTERNET:info@deltainfosoft.com',
+          'URL:https://www.deltainfosoft.com',
+          'ADR;TYPE=WORK:;;B-1010, Infinity Tower, Nr. Ramada Hotel, Prahladnagar, Satellite;Ahmedabad;Gujarat;380015;India',
+          'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/delta-infosoft',
+          'NOTE:Managing Director at Delta Infosoft Pvt. Ltd. - Exponential Growth Partner | Head Office: B-1010, Infinity Tower, Prahladnagar, Ahmedabad | Branch Offices: Palanpur (Gujarat) & Jaipur (Rajasthan) | AI-Integrated ERP (Delta iERP), CRM (Delta iCRM), HRMS (Delta MyTime), Accounting (Delta iAccount)',
+          'END:VCARD'
+        ].join('\r\n');
+        var blob = new Blob([vcfText], { type: 'text/vcard;charset=utf-8' });
+        var blobUrl = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = 'sandip-mevada.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+        showToast('Contact saved — open sandip-mevada.vcf to add to Contacts');
+      }
+    });
+
+    // Business card modal + 3D flip with Delta Infosoft logo
     var modal = document.getElementById('cardModal');
+    var flipCard = document.getElementById('flipCard');
+    var flipScene = document.getElementById('flipScene');
+    var flipBtn = document.getElementById('flipBtn');
+    var flipHint = document.getElementById('flipHint');
+    var cardDl = document.getElementById('cardDownloadLink');
+
+    function setCardFlipped(flipped) {
+      flipCard.classList.toggle('is-flipped', flipped);
+      if (flipped) {
+        flipHint.textContent = 'Tap card to flip · Back: Delta Infosoft Logo';
+        cardDl.href = 'assets/delta-logo-banner.png';
+        cardDl.download = 'delta-infosoft-logo.png';
+      } else {
+        flipHint.textContent = 'Tap card to flip · Front: Contact & QR';
+        cardDl.href = 'assets/business-card.png';
+        cardDl.download = 'sandip-mevada-business-card.png';
+      }
+    }
+
+    function toggleCardFlip() {
+      setCardFlipped(!flipCard.classList.contains('is-flipped'));
+    }
+
     document.getElementById('cardModalBtn').addEventListener('click', function () {
+      setCardFlipped(false);
       modal.classList.add('open');
     });
+    flipScene.addEventListener('click', toggleCardFlip);
+    flipScene.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCardFlip();
+      }
+    });
+    flipBtn.addEventListener('click', toggleCardFlip);
     document.getElementById('closeModalBtn').addEventListener('click', function () {
       modal.classList.remove('open');
     });

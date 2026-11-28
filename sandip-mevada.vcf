@@ -4,9 +4,12 @@ FN:Sandip Mevada
 N:Mevada;Sandip;;;
 ORG:Delta Infosoft Pvt. Ltd.
 TITLE:Managing Director
-TEL;TYPE=CELL,PREF:+919712946147
-EMAIL;TYPE=WORK:sandip@deltainfosoft.com
+TEL;TYPE=CELL,VOICE,PREF:+919712946147
+TEL;TYPE=WORK,VOICE:+917940084600
+EMAIL;TYPE=WORK,INTERNET,PREF:sandip@deltainfosoft.com
+EMAIL;TYPE=WORK,INTERNET:info@deltainfosoft.com
 URL:https://www.deltainfosoft.com
 ADR;TYPE=WORK:;;B-1010, Infinity Tower, Nr. Ramada Hotel, Prahladnagar, Satellite;Ahmedabad;Gujarat;380015;India
-NOTE:Managing Director at Delta Infosoft Pvt. Ltd. - Exponential Growth Partner
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/delta-infosoft
+NOTE:Managing Director at Delta Infosoft Pvt. Ltd. - Exponential Growth Partner | Head Office: B-1010, Infinity Tower, Prahladnagar, Ahmedabad | Branch Offices: Palanpur (Gujarat) & Jaipur (Rajasthan) | AI-Integrated ERP (Delta iERP), CRM (Delta iCRM), HRMS (Delta MyTime), Accounting (Delta iAccount)
 END:VCARD
