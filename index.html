@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sandip Mevada — Managing Director | Delta Infosoft Pvt. Ltd.</title>
-  <meta name="description" content="Sandip Mevada, Managing Director at Delta Infosoft Pvt. Ltd. — Exponential Growth Partner delivering AI-integrated ERP (Delta iERP), CRM (Delta iCRM), HRMS, and enterprise automation.">
-  <meta property="og:title" content="Sandip Mevada — Managing Director | Delta Infosoft Pvt. Ltd.">
-  <meta property="og:description" content="Managing Director · Delta Infosoft Pvt. Ltd. · AI-Integrated ERP, CRM & Business Automation · Ahmedabad, India">
-  <meta property="og:type" content="profile">
-  <meta property="og:image" content="assets/business-card.png">
+  <title>Protected Profile — Delta Infosoft Pvt. Ltd.</title>
+  <meta name="description" content="Protected executive digital profile — Delta Infosoft Pvt. Ltd.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="assets/delta-logo-banner.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1093,450 +1090,285 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* PIN Lock Gate */
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    body.is-locked .shell {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    .shell {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .pin-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 19, 23, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    html[data-theme="light"] .pin-gate {
+      background: rgba(239, 247, 248, 0.88);
+    }
+
+    .pin-gate.is-unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 370px;
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      background: linear-gradient(160deg, rgba(8, 48, 57, 0.94) 0%, rgba(4, 24, 30, 0.98) 100%);
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      color: #ECFEFF;
+    }
+
+    .pin-lock-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(34, 211, 238, 0.25));
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #22D3EE;
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.2);
+    }
+
+    .pin-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .pin-sub {
+      font-size: 12px;
+      color: #94B8BE;
+      margin-bottom: 18px;
+    }
+
+    .pin-hidden-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+
+    .pin-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 52px);
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      cursor: text;
+    }
+
+    .pin-boxes.shake {
+      animation: pinShake 0.38s ease;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-box {
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(45, 212, 191, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ECFEFF;
+      transition: all 0.16s ease;
+    }
+
+    .pin-box.active {
+      border-color: #22D3EE;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+    }
+
+    .pin-box.filled {
+      border-color: #2DD4BF;
+      background: rgba(20, 184, 166, 0.16);
+    }
+
+    .pin-box.error {
+      border-color: #F87171;
+      background: rgba(248, 113, 113, 0.16);
+      color: #FCA5A5;
+    }
+
+    .pin-box.success {
+      border-color: #34D399;
+      background: rgba(52, 211, 153, 0.2);
+      color: #6EE7B7;
+    }
+
+    .pin-msg {
+      min-height: 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94B8BE;
+      margin-bottom: 14px;
+    }
+
+    .pin-msg.err { color: #FCA5A5; }
+    .pin-msg.ok { color: #6EE7B7; }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pin-key {
+      height: 48px;
+      border-radius: 13px;
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ECFEFF;
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pin-key:hover {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: rgba(45, 212, 191, 0.42);
+    }
+
+    .pin-key:active {
+      transform: scale(0.95);
+    }
+
+    .pin-key.util {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94B8BE;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .avatar-ring, .pulse-dot, .btn-save::after { animation: none; }
+      .avatar-ring, .pulse-dot, .btn-save::after, .pin-boxes.shake { animation: none; }
       * { transition: none !important; }
     }
   </style>
 </head>
-<body>
+<body class="is-locked">
 
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="aurora aurora-1" aria-hidden="true"></div>
 <div class="aurora aurora-2" aria-hidden="true"></div>
 
-<div class="shell">
-
-  <!-- Top Status & Theme Toggle -->
-  <div class="topbar">
-    <div class="ai-status-pill">
-      <span class="pulse-dot"></span>
-      AI-Enabled Profile
-    </div>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode">
-      <span id="themeIcon">☀️</span>
-      <span id="themeLabel">Light Mode</span>
-    </button>
-  </div>
-
-  <!-- Hero Glass Card -->
-  <header class="hero-card">
-    <div class="avatar-stage">
-      <div class="avatar-ring" aria-hidden="true"></div>
-      <div class="avatar-frame">
-        <img src="assets/sandip-mevada.jpg" alt="Sandip Mevada — Managing Director, Delta Infosoft Pvt. Ltd.">
-      </div>
-      <span class="ai-verified-chip">MD · AI</span>
-    </div>
-
-    <h1 class="hero-name">Sandip Mevada</h1>
-    <p class="hero-role">Managing Director</p>
-    <p class="hero-company">Delta Infosoft Pvt. Ltd. · Est. 2011 · Ahmedabad</p>
-
-    <div class="hero-tags">
-      <span class="tag">Exponential Growth Partner</span>
-      <span class="tag">AI-Integrated ERP</span>
-      <span class="tag">Custom CRM &amp; HRMS</span>
-      <span class="tag">Enterprise Automation</span>
-    </div>
-
-    <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,34 C380,78 1060,-8 1440,36 L1440,70 L0,70 Z" fill="#22D3EE"/>
-    </svg>
-  </header>
-
-  <!-- Telemetry Stats -->
-  <div class="telemetry-grid">
-    <div class="telemetry-card">
-      <div class="telemetry-val">15+</div>
-      <div class="telemetry-lbl">Years Exp.</div>
-    </div>
-    <div class="telemetry-card">
-      <div class="telemetry-val">250+</div>
-      <div class="telemetry-lbl">Clients</div>
-    </div>
-    <div class="telemetry-card">
-      <div class="telemetry-val">+40%</div>
-      <div class="telemetry-lbl">AI Speed Gain</div>
-    </div>
-  </div>
-
-  <!-- Primary CTA & Quick Utilities -->
-  <div class="cta-stack">
-    <a class="btn-save"
-       id="saveContactBtn"
-       href="data:text/vcard;charset=utf-8;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpGTjpTYW5kaXAgTWV2YWRhDQpOOk1ldmFkYTtTYW5kaXA7OzsNCk9SRzpEZWx0YSBJbmZvc29mdCBQdnQuIEx0ZC4NClRJVExFOk1hbmFnaW5nIERpcmVjdG9yDQpURUw7VFlQRT1DRUxMLFZPSUNFLFBSRUY6KzkxOTcxMjk0NjE0Nw0KVEVMO1RZUEU9V09SSyxWT0lDRTorOTE3OTQwMDg0NjAwDQpFTUFJTDtUWVBFPVdPUkssSU5URVJORVQsUFJFRjpzYW5kaXBAZGVsdGFpbmZvc29mdC5jb20NCkVNQUlMO1RZUEU9V09SSyxJTlRFUk5FVDppbmZvQGRlbHRhaW5mb3NvZnQuY29tDQpVUkw6aHR0cHM6Ly93d3cuZGVsdGFpbmZvc29mdC5jb20NCkFEUjtUWVBFPVdPUks6OztCLTEwMTAsIEluZmluaXR5IFRvd2VyLCBOci4gUmFtYWRhIEhvdGVsLCBQcmFobGFkbmFnYXIsIFNhdGVsbGl0ZTtBaG1lZGFiYWQ7R3VqYXJhdDszODAwMTU7SW5kaWENClgtU09DSUFMUFJPRklMRTtUWVBFPWxpbmtlZGluOmh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9jb21wYW55L2RlbHRhLWluZm9zb2Z0DQpOT1RFOk1hbmFnaW5nIERpcmVjdG9yIGF0IERlbHRhIEluZm9zb2Z0IFB2dC4gTHRkLiAtIEV4cG9uZW50aWFsIEdyb3d0aCBQYXJ0bmVyIHwgSGVhZCBPZmZpY2U6IEItMTAxMCwgSW5maW5pdHkgVG93ZXIsIFByYWhsYWRuYWdhciwgQWhtZWRhYmFkIHwgQnJhbmNoIE9mZmljZXM6IFBhbGFucHVyIChHdWphcmF0KSAmIEphaXB1ciAoUmFqYXN0aGFuKSB8IEFJLUludGVncmF0ZWQgRVJQIChEZWx0YSBpRVJQKSwgQ1JNIChEZWx0YSBpQ1JNKSwgSFJNUyAoRGVsdGEgTXlUaW1lKSwgQWNjb3VudGluZyAoRGVsdGEgaUFjY291bnQpDQpFTkQ6VkNBUkQ="
-       download="sandip-mevada.vcf">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-        <circle cx="8.5" cy="7" r="4"/>
-        <line x1="20" y1="8" x2="20" y2="14"/>
-        <line x1="23" y1="11" x2="17" y2="11"/>
+<!-- PIN Access Gate -->
+<div class="pin-gate" id="pinGate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="pin-card">
+    <div class="pin-lock-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
-      Save Contact (.VCF)
-    </a>
-
-    <div class="utility-row">
-      <a href="#delta-ai" class="btn-util">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3l1.9 4.7L18.6 9.6l-4.7 1.9L12 16.2l-1.9-4.7-4.7-1.9 4.7-1.9L12 3z"/>
-          <path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"/>
-        </svg>
-        Ask AI
-      </a>
-      <button type="button" class="btn-util" id="cardModalBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <line x1="6" y1="10" x2="12" y2="10"/>
-          <line x1="6" y1="14" x2="10" y2="14"/>
-        </svg>
-        Card
-      </button>
-      <button type="button" class="btn-util" id="shareBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-        </svg>
-        Share
-      </button>
     </div>
-  </div>
+    <h2 class="pin-title" id="pinTitle">Protected Profile</h2>
+    <p class="pin-sub">Delta Infosoft Pvt. Ltd. · Enter 4-Digit Access PIN</p>
 
-  <!-- Interactive AI Concierge -->
-  <section class="section" id="delta-ai">
-    <div class="section-head">
-      <span class="section-title">Delta AI Concierge</span>
-      <span class="section-badge">COPILOT ONLINE</span>
+    <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="pin-hidden-input" id="pinHiddenInput" aria-label="Enter 4-digit PIN">
+
+    <div class="pin-boxes" id="pinBoxes" aria-label="PIN display">
+      <div class="pin-box active" data-slot="0"></div>
+      <div class="pin-box" data-slot="1"></div>
+      <div class="pin-box" data-slot="2"></div>
+      <div class="pin-box" data-slot="3"></div>
     </div>
-    <div class="ai-card">
-      <div class="ai-header">
-        <div class="ai-orb">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 4.7L18.6 9.6l-4.7 1.9L12 16.2l-1.9-4.7-4.7-1.9 4.7-1.9L12 3z"/>
-            <path d="M19 14l1 2.5L22.5 17.5 20 18.5 19 21l-1-2.5-2.5-1 2.5-1 1-2.5z"/>
-          </svg>
-        </div>
-        <div class="ai-header-text">
-          <h2>Ask Sandip's AI Assistant</h2>
-          <p>Instant answers on Delta iERP, iCRM, MyTime &amp; custom automation</p>
-        </div>
-      </div>
 
-      <div class="ai-prompts" id="aiPrompts">
-        <button type="button" class="ai-chip" data-q="What does Delta iERP include?">Delta iERP modules?</button>
-        <button type="button" class="ai-chip" data-q="Tell me about Delta iCRM and sales automation">Delta iCRM &amp; Sales</button>
-        <button type="button" class="ai-chip" data-q="Where are your head and branch offices?">Offices &amp; branches</button>
-        <button type="button" class="ai-chip" data-q="How can I schedule a demo with Sandip?">Book a demo</button>
-      </div>
+    <p class="pin-msg" id="pinMsg">Enter PIN to decrypt and open profile</p>
 
-      <div class="ai-messages" id="aiMessages">
-        <div class="ai-msg bot">
-          Hi! I'm Sandip Mevada's AI Concierge for <strong>Delta Infosoft</strong>. Ask me about our AI-integrated ERP, field sales CRM, HRMS, or how we automate operations for your industry.
-        </div>
-      </div>
-
-      <form class="ai-form" id="aiForm">
-        <input type="text" class="ai-input" id="aiInput" placeholder="Ask about ERP, CRM, pricing, or demo..." autocomplete="off">
-        <button type="submit" class="ai-send">Ask AI</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Direct Connect Cards -->
-  <section class="section">
-    <div class="section-head">
-      <span class="section-title">Direct Channels</span>
-      <span class="section-badge">1-TAP CONNECT</span>
-    </div>
-    <div class="actions-list">
-
-      <div class="action-row">
-        <a href="https://wa.me/919712946147?text=Hello%20Sandip%20ji%2C%20I%20came%20across%20your%20profile%20and%20would%20like%20to%20discuss%20AI-integrated%20ERP%2C%20CRM%2C%20or%20automation%20solutions%20with%20Delta%20Infosoft."
-           class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-wa">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">WhatsApp Direct</div>
-            <div class="action-val">+91 97129 46147</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="action-row">
-        <a href="tel:+919712946147" class="action-main">
-          <div class="icon-box ic-call">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.53 2 2 0 0 1 3.59 1.37h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Call Mobile</div>
-            <div class="action-val">+91 97129 46147</div>
-          </div>
-        </a>
-        <button type="button" class="copy-btn" data-copy="+919712946147">Copy</button>
-      </div>
-
-      <div class="action-row">
-        <a href="mailto:sandip@deltainfosoft.com" class="action-main">
-          <div class="icon-box ic-mail">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <polyline points="22,6 12,13 2,6"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Email</div>
-            <div class="action-val">sandip@deltainfosoft.com</div>
-          </div>
-        </a>
-        <button type="button" class="copy-btn" data-copy="sandip@deltainfosoft.com">Copy</button>
-      </div>
-
-      <div class="action-row">
-        <a href="https://www.deltainfosoft.com" class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-web">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Company Portal</div>
-            <div class="action-val">www.deltainfosoft.com</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="action-row">
-        <a href="https://www.linkedin.com/company/delta-infosoft" class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-li">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">LinkedIn</div>
-            <div class="action-val">Delta Infosoft Pvt. Ltd.</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Offices: Head Office & Branch Offices -->
-  <section class="section">
-    <div class="section-head">
-      <span class="section-title">Our Offices</span>
-      <span class="section-badge">3 LOCATIONS</span>
-    </div>
-    <div class="actions-list">
-
-      <div class="action-row">
-        <a href="https://maps.google.com/?q=Infinity+Tower,+Prahladnagar,+Satellite,+Ahmedabad,+Gujarat+380015,+India"
-           class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-loc">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Ahmedabad <span class="office-badge hq">Head Office</span></div>
-            <div class="action-val">B-1010, Infinity Tower, Nr. Ramada Hotel, Prahladnagar, Satellite, Ahmedabad, Gujarat - 380015</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="action-row">
-        <a href="https://maps.google.com/?q=Corporate+House,+18,+Ahmedabad+-+Palanpur+Hwy,+Laxmipura,+Palanpur,+Gujarat+385001,+India"
-           class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-web">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Palanpur <span class="office-badge">Branch Office</span></div>
-            <div class="action-val">Corporate House, 18, Ahmedabad - Palanpur Hwy, Opp. Radhe Krishna Party Plot, Behind Eva Tennis Club, Laxmipura, Palanpur, Gujarat - 385001</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-      <div class="action-row">
-        <a href="https://maps.google.com/?q=Mahima+Trinity+Mall,+Swej+Farm+Rd,+Radha+Vihar,+Govindpuri,+Jaipur,+Rajasthan+302019,+India"
-           class="action-main" target="_blank" rel="noopener">
-          <div class="icon-box ic-call">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </div>
-          <div class="action-text">
-            <div class="action-lbl">Jaipur <span class="office-badge">Branch Office</span></div>
-            <div class="action-val">3rd Floor, Mahima Trinity Mall, Swej Farm Rd, Radha Vihar, Govindpuri, Jaipur, Rajasthan - 302019</div>
-          </div>
-        </a>
-        <span class="chevron">›</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- About Leadership -->
-  <section class="section">
-    <div class="section-head">
-      <span class="section-title">Executive Profile</span>
-      <span class="section-badge">400+ PROJECTS</span>
-    </div>
-    <div class="glass-card">
-      <p><strong>Sandip Mevada</strong> leads <strong>Delta Infosoft Pvt. Ltd.</strong> as Managing Director, driving digital transformation for 250+ MSMEs and enterprise organizations across India from our Head Office in Ahmedabad and branch offices in Palanpur and Jaipur.</p>
-      <p>As an <strong>Exponential Growth Partner</strong>, Delta Infosoft builds AI-integrated ERP systems, automated CRM platforms, HRMS &amp; financial software, and cloud-native web &amp; mobile engineering backed by 24/7 support.</p>
-    </div>
-  </section>
-
-  <!-- AI-Enabled Suite Bento -->
-  <section class="section">
-    <div class="section-head">
-      <span class="section-title">AI Product Suite &amp; Services</span>
-      <span class="section-badge">DELTA STACK</span>
-    </div>
-    <div class="bento-grid">
-      <div class="bento-item">
-        <span class="bento-tag">AI · ERP</span>
-        <div class="bento-title">Delta iERP</div>
-        <div class="bento-desc">Inventory, BOM, production, finance &amp; AI copilot</div>
-      </div>
-      <div class="bento-item">
-        <span class="bento-tag">Sales · Field</span>
-        <div class="bento-title">Delta iCRM</div>
-        <div class="bento-desc">B2B pipeline automation &amp; mobile workforce</div>
-      </div>
-      <div class="bento-item">
-        <span class="bento-tag">HRMS</span>
-        <div class="bento-title">Delta MyTime</div>
-        <div class="bento-desc">Biometric attendance, leaves &amp; payroll slips</div>
-      </div>
-      <div class="bento-item">
-        <span class="bento-tag">Finance</span>
-        <div class="bento-title">Delta iAccount</div>
-        <div class="bento-desc">Automated ledgers, GST &amp; TDS compliance</div>
-      </div>
-      <div class="bento-item">
-        <span class="bento-tag">Copilot</span>
-        <div class="bento-title">AI Automation</div>
-        <div class="bento-desc">Autonomous workflows, bots &amp; analytics</div>
-      </div>
-      <div class="bento-item">
-        <span class="bento-tag">Engineering</span>
-        <div class="bento-title">Custom Web &amp; Apps</div>
-        <div class="bento-desc">Cloud platforms, APIs &amp; Tally/SAP sync</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section class="section">
-    <div class="section-head">
-      <span class="section-title">Industries &amp; Ecosystem</span>
-    </div>
-    <div class="glass-card">
-      <div class="pill-strip">
-        <span class="ind-pill">Manufacturing</span>
-        <span class="ind-pill">Pumps &amp; Heavy Engineering</span>
-        <span class="ind-pill">Pharmaceuticals</span>
-        <span class="ind-pill">Construction &amp; Contracting</span>
-        <span class="ind-pill">Trading &amp; Distribution</span>
-        <span class="ind-pill">Logistics</span>
-        <span class="ind-pill">E-Commerce &amp; Retail</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-brand">
-      <div class="footer-logo-frame">
-        <img src="assets/delta-logo-banner.png" alt="Delta Infosoft — Exponential Growth Partner">
-      </div>
-      <div class="footer-name">Delta Infosoft Pvt. Ltd.</div>
-      <div class="footer-sub">Exponential Growth Partner · Ahmedabad · Palanpur · Jaipur</div>
-      <div class="socials">
-        <a class="social-btn" href="https://www.linkedin.com/company/delta-infosoft" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="https://www.instagram.com/delta_infosoft" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="https://www.facebook.com/deltainfosoft" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-          </svg>
-        </a>
-        <a class="social-btn" href="https://www.youtube.com/@deltainfosoft" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-    <p class="footer-url">
-      <a href="https://www.deltainfosoft.com" target="_blank" rel="noopener">www.deltainfosoft.com</a>
-    </p>
-  </footer>
-
-</div>
-
-<!-- Business Card Modal -->
-<div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <div class="modal-head">
-      <span id="modalTitle">Sandip Mevada — Digital Visiting Card</span>
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
-    </div>
-    <div class="flip-scene" id="flipScene" role="button" tabindex="0" aria-label="Tap card to flip between contact card and Delta Infosoft logo">
-      <div class="flip-card" id="flipCard">
-        <div class="flip-face front">
-          <img src="assets/business-card.png" alt="Sandip Mevada Business Card — Front">
-        </div>
-        <div class="flip-face back">
-          <img src="assets/delta-logo-banner.png" alt="Delta Infosoft — Exponential Growth Partner Logo">
-        </div>
-      </div>
-    </div>
-    <p class="flip-hint" id="flipHint">Tap card to flip · Front: Contact &amp; QR</p>
-    <div class="modal-actions">
-      <button type="button" class="modal-flip" id="flipBtn">↻ Flip Card</button>
-      <a class="modal-dl" id="cardDownloadLink" href="assets/business-card.png" download="sandip-mevada-business-card.png">
-        Download Card
-      </a>
+    <div class="pin-keypad" id="pinKeypad">
+      <button type="button" class="pin-key" data-key="1">1</button>
+      <button type="button" class="pin-key" data-key="2">2</button>
+      <button type="button" class="pin-key" data-key="3">3</button>
+      <button type="button" class="pin-key" data-key="4">4</button>
+      <button type="button" class="pin-key" data-key="5">5</button>
+      <button type="button" class="pin-key" data-key="6">6</button>
+      <button type="button" class="pin-key" data-key="7">7</button>
+      <button type="button" class="pin-key" data-key="8">8</button>
+      <button type="button" class="pin-key" data-key="9">9</button>
+      <button type="button" class="pin-key util" data-key="clear">Clear</button>
+      <button type="button" class="pin-key" data-key="0">0</button>
+      <button type="button" class="pin-key util" data-key="back" aria-label="Backspace">⌫</button>
     </div>
   </div>
 </div>
+
+<div id="appRoot"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   (function () {
+    var ENC_DATA = {"i":120000,"s":"sYfyx6IMo1sgz3s+V1bbDQ==","v":"EZys7p1XFQgj7uG7","c":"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"};
+    var DEFAULT_TITLE = 'Protected Profile — Delta Infosoft Pvt. Ltd.';
+
+    var pinGate = document.getElementById('pinGate');
+    var pinBoxesWrap = document.getElementById('pinBoxes');
+    var pinSlots = pinBoxesWrap.querySelectorAll('.pin-box');
+    var pinMsg = document.getElementById('pinMsg');
+    var pinHiddenInput = document.getElementById('pinHiddenInput');
+    var appRoot = document.getElementById('appRoot');
     var toastEl = document.getElementById('toast');
+    var pinValue = '';
+    var isCheckingPin = false;
     var toastTimer;
+    var currentTheme = 'dark';
+
+    function b64ToBytes(b64) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
@@ -1544,243 +1376,384 @@
       toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
     }
 
-    // Theme toggle (Dark AI / Light Executive)
-    var root = document.documentElement;
-    var themeBtn = document.getElementById('themeToggle');
-    var themeIcon = document.getElementById('themeIcon');
-    var themeLabel = document.getElementById('themeLabel');
-    function applyTheme(t) {
-      root.setAttribute('data-theme', t);
-      if (t === 'light') {
-        themeIcon.textContent = '🌙';
-        themeLabel.textContent = 'Dark AI';
-      } else {
-        themeIcon.textContent = '☀️';
-        themeLabel.textContent = 'Light Mode';
+    function renderPin(state) {
+      for (var i = 0; i < 4; i++) {
+        var box = pinSlots[i];
+        box.className = 'pin-box';
+        if (state === 'error') {
+          box.classList.add('error');
+          box.textContent = pinValue[i] ? '•' : '';
+        } else if (state === 'success') {
+          box.classList.add('success');
+          box.textContent = '✓';
+        } else {
+          if (i < pinValue.length) {
+            box.classList.add('filled');
+            box.textContent = '•';
+          } else {
+            box.textContent = '';
+            if (i === pinValue.length) box.classList.add('active');
+          }
+        }
       }
     }
-    themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next);
-    });
 
-    // Copy buttons
-    document.querySelectorAll('.copy-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-copy');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(function () {
-            showToast('Copied: ' + val);
-          }).catch(function () { showToast(val); });
+    function applyTheme(t) {
+      currentTheme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      var themeIcon = document.getElementById('themeIcon');
+      var themeLabel = document.getElementById('themeLabel');
+      if (themeIcon && themeLabel) {
+        if (t === 'light') {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Dark AI';
         } else {
-          showToast(val);
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Light Mode';
+        }
+      }
+    }
+
+    function lockPage() {
+      appRoot.innerHTML = '';
+      document.title = DEFAULT_TITLE;
+      pinValue = '';
+      pinHiddenInput.value = '';
+      pinMsg.textContent = 'Enter PIN to decrypt and open profile';
+      pinMsg.className = 'pin-msg';
+      renderPin();
+      document.body.classList.add('is-locked');
+      pinGate.classList.remove('is-unlocked');
+    }
+
+    function initProfileHandlers(aiCfg) {
+      applyTheme(currentTheme);
+
+      document.getElementById('lockBtn').addEventListener('click', lockPage);
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+      });
+
+      appRoot.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () {
+              showToast('Copied: ' + val);
+            }).catch(function () { showToast(val); });
+          } else {
+            showToast(val);
+          }
+        });
+      });
+
+      document.getElementById('shareBtn').addEventListener('click', function () {
+        var data = {
+          title: document.title,
+          text: aiCfg.shareText,
+          url: window.location.href
+        };
+        if (navigator.share) {
+          navigator.share(data).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            showToast('Profile link copied');
+          }).catch(function () { showToast('Share link ready'); });
         }
       });
-    });
 
-    // Share profile
-    document.getElementById('shareBtn').addEventListener('click', function () {
-      var data = {
-        title: 'Sandip Mevada — Managing Director | Delta Infosoft Pvt. Ltd.',
-        text: 'Connect with Sandip Mevada, Managing Director at Delta Infosoft Pvt. Ltd.',
-        url: window.location.href
-      };
-      if (navigator.share) {
-        navigator.share(data).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(window.location.href).then(function () {
-          showToast('Profile link copied');
-        }).catch(function () { showToast('Share link ready'); });
+      var saveBtn = document.getElementById('saveContactBtn');
+      saveBtn.addEventListener('click', function (e) {
+        var isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        var href = saveBtn.getAttribute('href') || '';
+        var b64Part = href.split('base64,')[1] || '';
+        var vcfText = b64Part ? atob(b64Part) : '';
+
+        if (isIOS && vcfText) {
+          e.preventDefault();
+          window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcfText);
+          showToast('Opening Contacts card...');
+          return;
+        }
+        if (isHttp && vcfText && window.Blob && window.URL && URL.createObjectURL) {
+          e.preventDefault();
+          var blob = new Blob([vcfText], { type: 'text/vcard;charset=utf-8' });
+          var blobUrl = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = saveBtn.getAttribute('download') || 'contact.vcf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
+          showToast('Contact saved — open file to add to Contacts');
+        }
+      });
+
+      var modal = document.getElementById('cardModal');
+      var flipCard = document.getElementById('flipCard');
+      var flipScene = document.getElementById('flipScene');
+      var flipBtn = document.getElementById('flipBtn');
+      var flipHint = document.getElementById('flipHint');
+      var cardDl = document.getElementById('cardDownloadLink');
+      var frontSrc = flipCard.querySelector('.flip-face.front img').getAttribute('src');
+      var backSrc = flipCard.querySelector('.flip-face.back img').getAttribute('src');
+      var frontDlName = cardDl.getAttribute('download') || 'visiting-card.png';
+
+      function setCardFlipped(flipped) {
+        flipCard.classList.toggle('is-flipped', flipped);
+        if (flipped) {
+          flipHint.textContent = 'Tap card to flip · Back: Delta Infosoft Logo';
+          cardDl.href = backSrc;
+          cardDl.download = 'delta-infosoft-logo.png';
+        } else {
+          flipHint.textContent = 'Tap card to flip · Front: Contact & QR';
+          cardDl.href = frontSrc;
+          cardDl.download = frontDlName;
+        }
       }
-    });
 
-    // Save Contact (.VCF) — ensures iPhone & Android open Contacts cleanly with all details
-    var saveBtn = document.getElementById('saveContactBtn');
-    saveBtn.addEventListener('click', function (e) {
-      var isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      if (isIOS && isHttp) {
+      function toggleCardFlip() {
+        setCardFlipped(!flipCard.classList.contains('is-flipped'));
+      }
+
+      function closeCardModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('cardModalBtn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setCardFlipped(false);
+        modal.classList.add('open');
+      });
+      flipScene.addEventListener('click', toggleCardFlip);
+      flipScene.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCardFlip();
+        }
+      });
+      flipBtn.addEventListener('click', toggleCardFlip);
+      document.getElementById('closeModalBtn').addEventListener('click', closeCardModal);
+      modal.addEventListener('click', function (e) {
+        if (!e.target.closest('#flipScene, .modal-actions, #modalTitle')) {
+          closeCardModal();
+        }
+      });
+
+      var messagesEl = document.getElementById('aiMessages');
+      var formEl = document.getElementById('aiForm');
+      var inputEl = document.getElementById('aiInput');
+      var r = aiCfg.replies;
+
+      function getReply(q) {
+        var text = q.toLowerCase();
+        if (text.indexOf('erp') !== -1 || text.indexOf('ierp') !== -1 || text.indexOf('bom') !== -1 || text.indexOf('inventory') !== -1) {
+          return { body: r.erp, wa: q };
+        }
+        if (text.indexOf('crm') !== -1 || text.indexOf('sales') !== -1 || text.indexOf('icrm') !== -1) {
+          return { body: r.crm, wa: q };
+        }
+        if (text.indexOf('office') !== -1 || text.indexOf('branch') !== -1 || text.indexOf('location') !== -1 || text.indexOf('address') !== -1) {
+          return { body: r.office, wa: q };
+        }
+        if (text.indexOf('hr') !== -1 || text.indexOf('mytime') !== -1 || text.indexOf('payroll') !== -1 || text.indexOf('attendance') !== -1) {
+          return { body: r.hr, wa: q };
+        }
+        if (text.indexOf('industry') !== -1 || text.indexOf('industries') !== -1 || text.indexOf('serve') !== -1 || text.indexOf('client') !== -1) {
+          return { body: r.industry, wa: q };
+        }
+        if (text.indexOf('demo') !== -1 || text.indexOf('price') !== -1 || text.indexOf('cost') !== -1 || text.indexOf('contact') !== -1 || text.indexOf('book') !== -1 || text.indexOf('meet') !== -1) {
+          return { body: r.demo, wa: r.demoWa };
+        }
+        return { body: r.fallback, wa: q };
+      }
+
+      function appendMessage(htmlText, sender, waText) {
+        var div = document.createElement('div');
+        div.className = 'ai-msg ' + sender;
+        div.innerHTML = htmlText;
+        if (sender === 'bot' && waText) {
+          var a = document.createElement('a');
+          a.className = 'ai-msg-action';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.href = aiCfg.waPrefix + encodeURIComponent(aiCfg.waGreeting + waText);
+          a.textContent = 'Continue on WhatsApp →';
+          div.appendChild(document.createElement('br'));
+          div.appendChild(a);
+        }
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function handleQuery(q) {
+        var trimmed = q.trim();
+        if (!trimmed) return;
+        appendMessage(trimmed.replace(/</g, '&lt;'), 'user');
+        var res = getReply(trimmed);
+        setTimeout(function () {
+          appendMessage(res.body, 'bot', res.wa);
+        }, 260);
+      }
+
+      formEl.addEventListener('submit', function (e) {
         e.preventDefault();
-        window.location.href = 'sandip-mevada.vcf';
-        showToast('Opening Contacts card...');
+        handleQuery(inputEl.value);
+        inputEl.value = '';
+      });
+
+      appRoot.querySelectorAll('.ai-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          handleQuery(chip.getAttribute('data-q'));
+        });
+      });
+    }
+
+    async function decryptProfile(pin) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Secure context (HTTPS or localhost) required');
+      }
+      var salt = b64ToBytes(ENC_DATA.s);
+      var iv = b64ToBytes(ENC_DATA.v);
+      var cipher = b64ToBytes(ENC_DATA.c);
+      var baseKey = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(pin),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      var aesKey = await window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: salt,
+          iterations: ENC_DATA.i,
+          hash: 'SHA-256'
+        },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      var plainBuffer = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: iv },
+        aesKey,
+        cipher
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuffer));
+    }
+
+    async function checkPin() {
+      if (pinValue.length < 4 || isCheckingPin) return;
+      isCheckingPin = true;
+      pinMsg.textContent = 'Verifying...';
+      pinMsg.className = 'pin-msg';
+      try {
+        var payload = await decryptProfile(pinValue);
+        renderPin('success');
+        pinMsg.textContent = 'Access Granted';
+        pinMsg.className = 'pin-msg ok';
+        document.title = payload.title;
+        appRoot.innerHTML = payload.html;
+        initProfileHandlers(payload.ai);
+        setTimeout(function () {
+          document.body.classList.remove('is-locked');
+          pinGate.classList.add('is-unlocked');
+          pinValue = '';
+          pinHiddenInput.value = '';
+          isCheckingPin = false;
+        }, 280);
+      } catch (err) {
+        renderPin('error');
+        pinMsg.textContent = (err && err.message && err.message.indexOf('Secure context') !== -1)
+          ? 'Open via HTTPS or localhost to unlock.'
+          : 'Incorrect PIN. Please try again.';
+        pinMsg.className = 'pin-msg err';
+        pinBoxesWrap.classList.remove('shake');
+        void pinBoxesWrap.offsetWidth;
+        pinBoxesWrap.classList.add('shake');
+        setTimeout(function () {
+          pinValue = '';
+          pinHiddenInput.value = '';
+          pinMsg.textContent = 'Enter PIN to decrypt and open profile';
+          pinMsg.className = 'pin-msg';
+          renderPin();
+          isCheckingPin = false;
+        }, 550);
+      }
+    }
+
+    function pushPinChar(ch) {
+      if (isCheckingPin || !document.body.classList.contains('is-locked')) return;
+      if (ch === 'clear') {
+        pinValue = '';
+        pinHiddenInput.value = '';
+        pinMsg.textContent = 'Enter PIN to decrypt and open profile';
+        pinMsg.className = 'pin-msg';
+        renderPin();
         return;
       }
-      if (isHttp && window.Blob && window.URL && URL.createObjectURL) {
-        e.preventDefault();
-        var vcfText = [
-          'BEGIN:VCARD',
-          'VERSION:3.0',
-          'FN:Sandip Mevada',
-          'N:Mevada;Sandip;;;',
-          'ORG:Delta Infosoft Pvt. Ltd.',
-          'TITLE:Managing Director',
-          'TEL;TYPE=CELL,VOICE,PREF:+919712946147',
-          'TEL;TYPE=WORK,VOICE:+917940084600',
-          'EMAIL;TYPE=WORK,INTERNET,PREF:sandip@deltainfosoft.com',
-          'EMAIL;TYPE=WORK,INTERNET:info@deltainfosoft.com',
-          'URL:https://www.deltainfosoft.com',
-          'ADR;TYPE=WORK:;;B-1010, Infinity Tower, Nr. Ramada Hotel, Prahladnagar, Satellite;Ahmedabad;Gujarat;380015;India',
-          'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/delta-infosoft',
-          'NOTE:Managing Director at Delta Infosoft Pvt. Ltd. - Exponential Growth Partner | Head Office: B-1010, Infinity Tower, Prahladnagar, Ahmedabad | Branch Offices: Palanpur (Gujarat) & Jaipur (Rajasthan) | AI-Integrated ERP (Delta iERP), CRM (Delta iCRM), HRMS (Delta MyTime), Accounting (Delta iAccount)',
-          'END:VCARD'
-        ].join('\r\n');
-        var blob = new Blob([vcfText], { type: 'text/vcard;charset=utf-8' });
-        var blobUrl = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = 'sandip-mevada.vcf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 2000);
-        showToast('Contact saved — open sandip-mevada.vcf to add to Contacts');
+      if (ch === 'back') {
+        pinValue = pinValue.slice(0, -1);
+        pinHiddenInput.value = pinValue;
+        renderPin();
+        return;
       }
-    });
-
-    // Business card modal + 3D flip with Delta Infosoft logo
-    var modal = document.getElementById('cardModal');
-    var flipCard = document.getElementById('flipCard');
-    var flipScene = document.getElementById('flipScene');
-    var flipBtn = document.getElementById('flipBtn');
-    var flipHint = document.getElementById('flipHint');
-    var cardDl = document.getElementById('cardDownloadLink');
-
-    function setCardFlipped(flipped) {
-      flipCard.classList.toggle('is-flipped', flipped);
-      if (flipped) {
-        flipHint.textContent = 'Tap card to flip · Back: Delta Infosoft Logo';
-        cardDl.href = 'assets/delta-logo-banner.png';
-        cardDl.download = 'delta-infosoft-logo.png';
-      } else {
-        flipHint.textContent = 'Tap card to flip · Front: Contact & QR';
-        cardDl.href = 'assets/business-card.png';
-        cardDl.download = 'sandip-mevada-business-card.png';
+      if (/^[0-9]$/.test(ch) && pinValue.length < 4) {
+        pinValue += ch;
+        pinHiddenInput.value = pinValue;
+        renderPin();
+        if (pinValue.length === 4) checkPin();
       }
     }
 
-    function toggleCardFlip() {
-      setCardFlipped(!flipCard.classList.contains('is-flipped'));
-    }
+    document.getElementById('pinKeypad').addEventListener('click', function (e) {
+      var btn = e.target.closest('.pin-key');
+      if (!btn) return;
+      pushPinChar(btn.getAttribute('data-key'));
+    });
 
-    function closeCardModal() {
-      modal.classList.remove('open');
-    }
+    pinBoxesWrap.addEventListener('click', function () {
+      pinHiddenInput.focus();
+    });
 
-    document.getElementById('cardModalBtn').addEventListener('click', function (e) {
-      e.stopPropagation();
-      setCardFlipped(false);
-      modal.classList.add('open');
+    pinHiddenInput.addEventListener('input', function () {
+      if (isCheckingPin) return;
+      var digits = pinHiddenInput.value.replace(/\D/g, '').slice(0, 4);
+      pinValue = digits;
+      pinHiddenInput.value = digits;
+      renderPin();
+      if (pinValue.length === 4) checkPin();
     });
-    flipScene.addEventListener('click', toggleCardFlip);
-    flipScene.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleCardFlip();
-      }
-    });
-    flipBtn.addEventListener('click', toggleCardFlip);
-    document.getElementById('closeModalBtn').addEventListener('click', closeCardModal);
-    modal.addEventListener('click', function (e) {
-      if (!e.target.closest('#flipScene, .modal-actions, #modalTitle')) {
-        closeCardModal();
-      }
-    });
+
     document.addEventListener('click', function (e) {
-      if (!modal.classList.contains('open')) return;
+      var modal = document.getElementById('cardModal');
+      if (!modal || !modal.classList.contains('open')) return;
       if (e.target.closest('#cardModalBtn, #flipScene, .modal-actions, #modalTitle')) return;
-      closeCardModal();
+      modal.classList.remove('open');
     });
+
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeCardModal();
-    });
-
-    // Delta AI Concierge
-    var messagesEl = document.getElementById('aiMessages');
-    var formEl = document.getElementById('aiForm');
-    var inputEl = document.getElementById('aiInput');
-
-    function getReply(q) {
-      var text = q.toLowerCase();
-      if (text.indexOf('erp') !== -1 || text.indexOf('ierp') !== -1 || text.indexOf('bom') !== -1 || text.indexOf('inventory') !== -1) {
-        return {
-          body: '<strong>Delta iERP</strong> is our flagship AI-integrated Enterprise Resource Planning suite. It covers <strong>Smart Inventory, Dynamic BOM &amp; Production Scheduling, Supply Chain, Finance, and an AI Copilot</strong>—helping enterprises achieve up to <strong>+40% operational speed gain</strong>.',
-          wa: q
-        };
+      if (document.body.classList.contains('is-locked')) {
+        if (document.activeElement === pinHiddenInput) return;
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          pushPinChar(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          pushPinChar('back');
+        } else if (e.key === 'Escape') {
+          pushPinChar('clear');
+        }
+        return;
       }
-      if (text.indexOf('crm') !== -1 || text.indexOf('sales') !== -1 || text.indexOf('icrm') !== -1) {
-        return {
-          body: '<strong>Delta iCRM</strong> streamlines B2B sales pipelines, lead tracking, and field workforce reporting—with seamless Tally, Busy, and SAP integrations.',
-          wa: q
-        };
+      if (e.key === 'Escape') {
+        var modal = document.getElementById('cardModal');
+        if (modal) modal.classList.remove('open');
       }
-      if (text.indexOf('office') !== -1 || text.indexOf('branch') !== -1 || text.indexOf('ahmedabad') !== -1 || text.indexOf('palanpur') !== -1 || text.indexOf('jaipur') !== -1 || text.indexOf('location') !== -1 || text.indexOf('address') !== -1) {
-        return {
-          body: '<strong>Head Office (Ahmedabad):</strong> B-1010, Infinity Tower, Prahladnagar, Satellite.<br><strong>Branch Offices:</strong> Palanpur (Corporate House, 18, Ahmedabad-Palanpur Hwy) &amp; Jaipur (3rd Floor, Mahima Trinity Mall, Swej Farm Rd).',
-          wa: q
-        };
-      }
-      if (text.indexOf('hr') !== -1 || text.indexOf('mytime') !== -1 || text.indexOf('payroll') !== -1 || text.indexOf('attendance') !== -1) {
-        return {
-          body: '<strong>Delta MyTime</strong> automates HRMS end-to-end: biometric attendance, web check-ins, leave approvals, and automated salary &amp; payslip workflows.',
-          wa: q
-        };
-      }
-      if (text.indexOf('industry') !== -1 || text.indexOf('industries') !== -1 || text.indexOf('serve') !== -1 || text.indexOf('client') !== -1) {
-        return {
-          body: 'With <strong>15+ years</strong> and <strong>250+ clients</strong> (including leaders in pumps &amp; manufacturing like Waterman Pumps and Duke Plasto), we serve <strong>Manufacturing, Heavy Engineering, Pharmaceuticals, Construction, Trading &amp; Distribution, and Logistics</strong>.',
-          wa: q
-        };
-      }
-      if (text.indexOf('demo') !== -1 || text.indexOf('price') !== -1 || text.indexOf('cost') !== -1 || text.indexOf('contact') !== -1 || text.indexOf('book') !== -1 || text.indexOf('meet') !== -1) {
-        return {
-          body: 'You can book a personalized consultation or live demo directly with <strong>Sandip Mevada</strong> (+91 97129 46147) or visit our office at <strong>B-1010, Infinity Tower, Prahladnagar, Ahmedabad</strong>.',
-          wa: 'Hello Sandip ji, I would like to book a demo / consultation with Delta Infosoft.'
-        };
-      }
-      return {
-        body: '<strong>Delta Infosoft Pvt. Ltd.</strong>, led by Managing Director <strong>Sandip Mevada</strong>, builds tailored AI-integrated ERP, CRM, HRMS, accounting, and custom web/mobile systems. Tap below to send this directly to Sandip on WhatsApp!',
-        wa: q
-      };
-    }
-
-    function appendMessage(htmlText, sender, waText) {
-      var div = document.createElement('div');
-      div.className = 'ai-msg ' + sender;
-      div.innerHTML = htmlText;
-      if (sender === 'bot' && waText) {
-        var a = document.createElement('a');
-        a.className = 'ai-msg-action';
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.href = 'https://wa.me/919712946147?text=' + encodeURIComponent('Hello Sandip ji, ' + waText);
-        a.textContent = 'Continue on WhatsApp →';
-        div.appendChild(document.createElement('br'));
-        div.appendChild(a);
-      }
-      messagesEl.appendChild(div);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    }
-
-    function handleQuery(q) {
-      var trimmed = q.trim();
-      if (!trimmed) return;
-      appendMessage(trimmed.replace(/</g, '&lt;'), 'user');
-      var res = getReply(trimmed);
-      setTimeout(function () {
-        appendMessage(res.body, 'bot', res.wa);
-      }, 260);
-    }
-
-    formEl.addEventListener('submit', function (e) {
-      e.preventDefault();
-      handleQuery(inputEl.value);
-      inputEl.value = '';
-    });
-
-    document.querySelectorAll('.ai-chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        handleQuery(chip.getAttribute('data-q'));
-      });
     });
   })();
 </script>
